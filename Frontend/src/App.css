@@ -1,0 +1,54 @@
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: "Segoe UI", sans-serif;
+
+  --bg: #1a1a1a;
+  --surface: #111111;
+  --surface2: #222222;
+  --border: #2a2a2a;
+  --text: #f0f0f0;
+  --text-muted: #999;
+  --text-dim: #555;
+  --input-bg: #222;
+  --hover: #1e1e1e;
+  --hover2: #2a2a2a;
+  --highlight: #2e2e2e;
+  --red: #e53935;
+  --red-dark: #d30000;
+  --scrollbar: #2a2a2a;
+
+  background: var(--bg);
+  color: var(--text);
+  transition:
+    background 0.2s,
+    color 0.2s;
+}
+
+body.light {
+  --bg: #f5f5f5;
+  --surface: #ffffff;
+  --surface2: #f0f0f0;
+  --border: #e0e0e0;
+  --text: #111111;
+  --text-muted: #666;
+  --text-dim: #aaa;
+  --input-bg: #ffffff;
+  --hover: #f0f0f0;
+  --hover2: #e8e8e8;
+  --highlight: #e8e8e8;
+  --red: #e53935;
+  --red-dark: #c62828;
+  --scrollbar: #ccc;
+}
+
+.main {
+  display: flex;
+  height: 100vh;
+  width: 100%;
+  overflow: hidden;
+}

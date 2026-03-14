@@ -1,0 +1,141 @@
+.new-chat-msg {
+  text-align: center;
+  font-size: 22px;
+  font-weight: 600;
+  color: var(--text-muted);
+  margin-top: 40px;
+}
+
+.chats {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  width: 100%;
+}
+
+.userDiv {
+  display: flex;
+  justify-content: flex-end;
+}
+
+.userMessage {
+  background: var(--hover2);
+  color: var(--text);
+  padding: 10px 16px;
+  border-radius: 18px 18px 4px 18px;
+  font-size: 14px;
+  line-height: 1.6;
+  max-width: 75%;
+  width: fit-content;
+  word-break: break-word;
+}
+
+.resDiv {
+  display: flex;
+  justify-content: flex-start;
+}
+
+.resDiv > div {
+  width: 100%;
+}
+
+.resMessage {
+  background: none;
+  color: var(--text);
+  padding: 10px 0 10px 20px;
+  font-size: 14px;
+  line-height: 1.8;
+  max-width: 100%;
+  width: 100%;
+  word-break: break-word;
+  border-left: 1px solid var(--red);
+  margin-top: 20px;
+  margin-bottom: 20px;
+}
+
+.resMessage p {
+  margin-bottom: 10px;
+}
+
+.resMessage h1,
+.resMessage h2,
+.resMessage h3,
+.resMessage h4 {
+  color: var(--text);
+  margin: 14px 0 6px;
+}
+
+.resMessage pre {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  padding: 16px;
+  overflow-x: auto;
+  margin: 10px 0;
+  width: 100%;
+}
+
+.resMessage code {
+  font-family: "Courier New", monospace;
+  font-size: 13px;
+}
+
+.resMessage ul,
+.resMessage ol {
+  padding-left: 20px;
+  margin: 8px 0;
+}
+
+.resMessage li {
+  margin-bottom: 4px;
+}
+
+.resMessage a {
+  color: var(--red);
+  text-decoration: none;
+}
+
+.resMessage a:hover {
+  text-decoration: underline;
+}
+
+.resMessage blockquote {
+  border-left: 3px solid var(--border);
+  padding-left: 14px;
+  color: var(--text-muted);
+  margin: 10px 0;
+}
+
+.resMessage table {
+  width: 100%;
+  border-collapse: collapse;
+  margin: 10px 0;
+  font-size: 13px;
+}
+
+.resMessage th,
+.resMessage td {
+  border: 1px solid var(--border);
+  padding: 8px 12px;
+  text-align: left;
+}
+
+.resMessage th {
+  background: var(--surface);
+  color: var(--text);
+}
+
+.hljs {
+  border-radius: 10px;
+}
+
+@media (max-width: 768px) {
+  .userMessage {
+    max-width: 90%;
+  }
+
+  .resMessage {
+    max-width: 95%;
+    padding-left: 12px;
+  }
+}

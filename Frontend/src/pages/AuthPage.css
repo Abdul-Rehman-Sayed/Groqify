@@ -1,0 +1,144 @@
+.auth-page {
+  min-height: 100vh;
+  background: #0c0c0c;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 24px;
+}
+
+.auth-card {
+  background: #111;
+  border: 1px solid #222;
+  border-radius: 18px;
+  padding: 40px 36px;
+  width: 100%;
+  max-width: 420px;
+}
+
+.auth-logo {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 32px;
+  cursor: pointer;
+  width: fit-content;
+}
+
+.auth-logo img {
+  width: 28px;
+  height: 28px;
+  border-radius: 6px;
+  object-fit: contain;
+}
+
+.auth-logo span {
+  font-size: 17px;
+  font-weight: 700;
+  color: #f0f0f0;
+  font-family: "Segoe UI", sans-serif;
+}
+
+.auth-title {
+  font-size: 24px;
+  font-weight: 700;
+  color: #f0f0f0;
+  margin-bottom: 6px;
+  font-family: "Segoe UI", sans-serif;
+}
+
+.auth-sub {
+  font-size: 14px;
+  color: #666;
+  margin-bottom: 28px;
+}
+
+.auth-form {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.input-group {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.input-group label {
+  font-size: 13px;
+  color: #aaa;
+  font-family: "Segoe UI", sans-serif;
+}
+
+.input-group input {
+  background: #1a1a1a;
+  border: 1px solid #2a2a2a;
+  border-radius: 10px;
+  padding: 11px 14px;
+  color: #f0f0f0;
+  font-size: 14px;
+  font-family: "Segoe UI", sans-serif;
+  outline: none;
+  transition: border-color 0.2s;
+}
+
+.input-group input:focus {
+  border-color: #e53935;
+}
+
+.input-group input::placeholder {
+  color: #444;
+}
+
+.auth-error {
+  font-size: 13px;
+  color: #e53935;
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  padding: 10px 14px;
+  background: #1a0808;
+  border: 1px solid #3a1010;
+  border-radius: 8px;
+}
+
+.auth-btn {
+  background: #e53935;
+  color: #fff;
+  border: none;
+  padding: 12px;
+  border-radius: 10px;
+  font-size: 15px;
+  font-family: "Segoe UI", sans-serif;
+  font-weight: 500;
+  cursor: pointer;
+  margin-top: 4px;
+  transition: background 0.2s;
+}
+
+.auth-btn:hover:not(:disabled) {
+  background: #c62828;
+}
+
+.auth-btn:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+.auth-switch {
+  text-align: center;
+  font-size: 13px;
+  color: #666;
+  margin-top: 20px;
+}
+
+.auth-switch span {
+  color: #e53935;
+  cursor: pointer;
+  font-weight: 500;
+}
+
+.auth-switch span:hover {
+  text-decoration: underline;
+}
