@@ -1,6 +1,4 @@
-import "dotenv/config";
-
-const getGrokAPIPResponse = async (message) => {
+const getGroqAPIResponse = async (messages) => {
   const options = {
     method: "POST",
     headers: {
@@ -9,12 +7,7 @@ const getGrokAPIPResponse = async (message) => {
     },
     body: JSON.stringify({
       model: "llama-3.3-70b-versatile",
-      messages: [
-        {
-          role: "user",
-          content: message,
-        },
-      ],
+      messages,
     }),
   };
   try {
@@ -23,10 +16,13 @@ const getGrokAPIPResponse = async (message) => {
       options,
     );
     const data = await response.json();
+    if (!data.choices || !data.choices[0]) {
+      throw new Error(data.error?.message || "Invalid response from Groq API");
+    }
     return data.choices[0].message.content;
   } catch (error) {
-    console.log(error);
+    throw error;
   }
 };
 
-export default getGrokAPIPResponse;
+export default getGroqAPIResponse;

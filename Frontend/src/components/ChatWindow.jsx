@@ -24,14 +24,21 @@ const ChatWindow = () => {
   const [isOpen, setIsOpen] = useState(false);
   const [showSettings, setShowSettings] = useState(false);
   const [showUpgrade, setShowUpgrade] = useState(false);
+  const [chatError, setChatError] = useState("");
   const navigate = useNavigate();
 
-  const user = JSON.parse(localStorage.getItem("user") || "{}");
+  let user = {};
+  try {
+    user = JSON.parse(localStorage.getItem("user") || "{}");
+  } catch {
+    user = {};
+  }
 
   const getReply = async () => {
-    if (!prompt.trim()) return;
+    if (!prompt.trim() || loading) return;
     setLoading(true);
     setNewChat(false);
+    setChatError("");
     try {
       const response = await fetch(`${import.meta.env.VITE_API_URL}/api/chat`, {
         method: "POST",
@@ -45,12 +52,12 @@ const ChatWindow = () => {
       }
       const res = await response.json();
       if (!response.ok) {
-        console.log(res.error);
+        setChatError(res.error || "Something went wrong. Please try again.");
         return;
       }
       setReply(res.reply);
-    } catch (error) {
-      console.log(error);
+    } catch {
+      setChatError("Network error. Please check your connection.");
     } finally {
       setLoading(false);
     }
@@ -63,8 +70,9 @@ const ChatWindow = () => {
         { role: "user", content: prompt },
         { role: "assistant", content: reply },
       ]);
+      setPrompt("");
     }
-    setPrompt("");
+    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [reply]);
 
   const handleLogout = async () => {
@@ -129,6 +137,7 @@ const ChatWindow = () => {
       <div className="chat-area">
         <div className="chat-inner">
           <Chat />
+          {chatError && <p className="chat-fetch-error">{chatError}</p>}
           {loading && (
             <div className="loader-wrap">
               <SyncLoader color="#e53935" size={6} loading={loading} />
@@ -141,11 +150,11 @@ const ChatWindow = () => {
         <div className="userInput">
           <input
             onChange={(e) => setPrompt(e.target.value)}
-            onKeyDown={(e) => e.key === "Enter" && getReply()}
+            onKeyDown={(e) => e.key === "Enter" && !loading && getReply()}
             value={prompt}
             placeholder="Ask anything..."
           />
-          <button id="submit" onClick={getReply}>
+          <button id="submit" onClick={getReply} disabled={loading}>
             <i className="fa-solid fa-arrow-up"></i>
           </button>
         </div>

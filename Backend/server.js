@@ -38,7 +38,6 @@ const connectDB = async () => {
   }
 };
 
-app.listen(PORT, () => {
-  console.log(`Server running on ${PORT}`);
-  connectDB();
+connectDB().then(() => {
+  app.listen(PORT);
 });

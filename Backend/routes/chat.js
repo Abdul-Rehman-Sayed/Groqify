@@ -1,6 +1,6 @@
 import express from "express";
 import Thread from "../models/Thread.js";
-import getGrokAPIPResponse from "../utils/grok.js";
+import getGroqAPIResponse from "../utils/grok.js";
 import protect from "../middleware/authMiddleware.js";
 import { validate, chatRules } from "../middleware/validationMiddleware.js";
 import { chatLimiter } from "../middleware/rateLimitMiddleware.js";
@@ -69,7 +69,13 @@ router.post(
       } else {
         thread.messages.push({ role: "user", content: message });
       }
-      const assistantReply = await getGrokAPIPResponse(message);
+
+      const historyForAI = thread.messages.map((m) => ({
+        role: m.role,
+        content: m.content,
+      }));
+
+      const assistantReply = await getGroqAPIResponse(historyForAI);
       if (!assistantReply) {
         res.status(502);
         return next(new Error("Failed to get response from AI"));

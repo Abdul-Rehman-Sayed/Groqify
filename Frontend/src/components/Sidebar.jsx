@@ -4,7 +4,7 @@ import { MyContext } from "../context/MyContext";
 import { v1 as uuidv1 } from "uuid";
 import { useNavigate } from "react-router-dom";
 import logo from "../assets/logo.png";
-import logoWhite from "../assets/logo-white.JPG";
+import logoWhite from "../assets/logo-white.jpg";
 
 const Sidebar = () => {
   const {
@@ -36,9 +36,7 @@ const Sidebar = () => {
       }
       const res = await response.json();
       setAllThreads(res.map((t) => ({ threadId: t.threadId, title: t.title })));
-    } catch (error) {
-      console.log(error);
-    }
+    } catch {}
   };
 
   useEffect(() => {

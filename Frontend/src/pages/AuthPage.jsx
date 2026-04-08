@@ -21,7 +21,9 @@ const AuthPage = () => {
           credentials: "include",
         });
         if (res.ok) navigate("/chat");
-      } catch (_) {}
+      } catch {
+        // not authenticated
+      }
     };
     checkAuth();
   }, []);
