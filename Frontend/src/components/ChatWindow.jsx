@@ -18,6 +18,7 @@ const ChatWindow = () => {
     setNewChat,
     theme,
     toggleTheme,
+    setSidebarOpen,
   } = useContext(MyContext);
 
   const [loading, setLoading] = useState(false);
@@ -96,9 +97,18 @@ const ChatWindow = () => {
   return (
     <div className="chatWindow">
       <div className="navbar">
-        <span className="navbar-title">
-          Groqify <i className="fa-solid fa-angle-down"></i>
-        </span>
+        <div className="navbar-left">
+          <button
+            className="menu-btn"
+            onClick={() => setSidebarOpen(true)}
+            aria-label="Open sidebar"
+          >
+            <i className="fa-solid fa-bars"></i>
+          </button>
+          <span className="navbar-title">
+            Groqify <i className="fa-solid fa-angle-down"></i>
+          </span>
+        </div>
         <button className="user-icon" onClick={() => setIsOpen(!isOpen)}>
           <i className="fa-solid fa-user"></i>
         </button>

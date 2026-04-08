@@ -18,6 +18,8 @@ const Sidebar = () => {
     setPrevChats,
     reply,
     theme,
+    sidebarOpen,
+    setSidebarOpen,
   } = useContext(MyContext);
 
   const navigate = useNavigate();
@@ -36,9 +38,12 @@ const Sidebar = () => {
       }
       const res = await response.json();
       setAllThreads(res.map((t) => ({ threadId: t.threadId, title: t.title })));
-    } catch {}
+    } catch {
+      //
+    }
   };
 
+  // eslint-disable-next-line react-hooks/exhaustive-deps
   useEffect(() => {
     getAllThreads();
   }, [currThreadId, reply]);
@@ -49,10 +54,12 @@ const Sidebar = () => {
     setReply(null);
     setCurrThreadId(uuidv1());
     setPrevChats([]);
+    setSidebarOpen(false);
   };
 
   const changeThread = async (newThreadId) => {
     setCurrThreadId(newThreadId);
+    setSidebarOpen(false);
     try {
       const response = await fetch(
         `${import.meta.env.VITE_API_URL}/api/thread/${newThreadId}`,
@@ -62,8 +69,8 @@ const Sidebar = () => {
       setPrevChats(res);
       setNewChat(false);
       setReply(null);
-    } catch (error) {
-      console.log(error);
+    } catch {
+      //
     }
   };
 
@@ -75,30 +82,38 @@ const Sidebar = () => {
       });
       setAllThreads((prev) => prev.filter((t) => t.threadId !== threadId));
       if (threadId === currThreadId) createNewChat();
-    } catch (error) {
-      console.log(error);
+    } catch {
+      //
     }
   };
 
   return (
-    <section className="sidebar">
+    <section className={`sidebar${sidebarOpen ? " open" : ""}`}>
       <div className="sidebar-top">
         <img
           className="logo"
           src={theme === "light" ? logoWhite : logo}
           alt="Groqify"
         />
-        <button className="new-chat-btn" onClick={createNewChat}>
-          <i className="fa-solid fa-pen-to-square"></i>
-        </button>
+        <div className="sidebar-top-actions">
+          <button className="new-chat-btn" onClick={createNewChat}>
+            <i className="fa-solid fa-pen-to-square"></i>
+          </button>
+          <button
+            className="sidebar-close-btn"
+            onClick={() => setSidebarOpen(false)}
+          >
+            <i className="fa-solid fa-xmark"></i>
+          </button>
+        </div>
       </div>
 
       <p className="history-label">Recent</p>
 
       <ul className="history">
-        {allThreads?.map((thread, idx) => (
+        {allThreads?.map((thread) => (
           <li
-            key={idx}
+            key={thread.threadId}
             className={`history-item ${thread.threadId === currThreadId ? "highlighted" : ""}`}
             onClick={() => changeThread(thread.threadId)}
           >

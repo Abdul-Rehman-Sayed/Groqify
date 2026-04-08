@@ -13,6 +13,7 @@ const App = () => {
   const [allThreads, setAllThreads] = useState([]);
   const [newChat, setNewChat] = useState(true);
   const [theme, setTheme] = useState(localStorage.getItem("theme") || "dark");
+  const [sidebarOpen, setSidebarOpen] = useState(false);
 
   useEffect(() => {
     document.body.classList.toggle("light", theme === "light");
@@ -38,11 +39,17 @@ const App = () => {
     setNewChat,
     theme,
     toggleTheme,
+    sidebarOpen,
+    setSidebarOpen,
   };
 
   return (
     <div className="main">
       <MyContext.Provider value={providerValues}>
+        <div
+          className={`sidebar-overlay ${sidebarOpen ? "visible" : ""}`}
+          onClick={() => setSidebarOpen(false)}
+        />
         <Sidebar />
         <ChatWindow />
       </MyContext.Provider>
