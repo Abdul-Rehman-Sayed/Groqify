@@ -6,7 +6,7 @@ const getGroqAPIResponse = async (messages) => {
       Authorization: `Bearer ${process.env.GROQ_API_KEY}`,
     },
     body: JSON.stringify({
-      model: "meta-llama/llama-prompt-guard-2-86m",
+      model: "openai/gpt-oss-20b",
       messages,
     }),
   };
